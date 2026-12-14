@@ -1,31 +1,29 @@
-#include <algorithm>
 #include <iostream>
 #include <string>
 using namespace std;
 
-const size_t MAX_LENGTH = 10;
+const int MAX_LENGTH = 10;
 
 long long calls = 0;
 long long permutations = 0;
 
-void permute(const string& prefix, const string& rest, size_t index) {
+void permute(string prefix, string rest, int index) {
     calls++;
-    if (rest.empty()) {
+    int length = rest.size();
+    if (length == 0) {
         cout << prefix << "\n";
         permutations++;
         return;
     }
-    if (index == rest.size()) return;
+    if (index == length) return;
 
-    bool firstOccurrence = rest.find(rest[index]) == index;
-    if (firstOccurrence) {
+    int firstPosition = rest.find(rest[index]);
+    if (firstPosition == index) {
         string remaining = rest.substr(0, index) + rest.substr(index + 1);
         permute(prefix + rest[index], remaining, 0);
     }
     permute(prefix, rest, index + 1);
 }
-
-bool isPlainCharacter(char c) { return c >= ' ' && c <= '~'; }
 
 int main() {
     string text;
@@ -34,15 +32,19 @@ int main() {
         cout << "Error: no input\n";
         return 0;
     }
-    if (text.size() > MAX_LENGTH) {
+    int length = text.size();
+    if (length > MAX_LENGTH) {
         cout << "Error: at most " << MAX_LENGTH << " characters\n";
         return 0;
     }
-    if (!all_of(text.begin(), text.end(), isPlainCharacter)) {
-        cout << "Error: use only English letters, digits and symbols\n";
-        return 0;
+    for (int i = 0; i < length; i++) {
+        if (text[i] < ' ' || text[i] > '~') {
+            cout << "Error: use only English letters, digits and symbols\n";
+            return 0;
+        }
     }
     cout << "\n";
     permute("", text, 0);
     cout << "permutations: " << permutations << ", calls: " << calls << "\n";
+    return 0;
 }

@@ -1,7 +1,7 @@
-#include "input.h"
+#include <iostream>
 using namespace std;
 
-const long long MAX_N = 40;
+const int MAX_N = 40;
 const long long MAX_START = 1000000000;
 
 long long calls = 0;
@@ -14,22 +14,22 @@ long long G(int n, long long p, long long q) {
 }
 
 int main() {
-    long long p, q, n;
+    long long p, q;
+    int n;
     cout << "Enter p, q and n: ";
-    if (!readInteger(p) || !readInteger(q) || !readInteger(n)) {
+    if (!(cin >> p >> q >> n) || cin.peek() > ' ') {
         cout << "Error: enter three whole numbers\n";
         return 0;
     }
     if (n < 0 || n > MAX_N) {
-        cout << "Error: n must be from 0 to " << MAX_N
-             << " (a bigger n takes too long)\n";
+        cout << "Error: n must be from 0 to " << MAX_N << " (a bigger n takes too long)\n";
         return 0;
     }
     if (p < -MAX_START || p > MAX_START || q < -MAX_START || q > MAX_START) {
-        cout << "Error: p and q must be from " << -MAX_START << " to "
-             << MAX_START << "\n";
+        cout << "Error: p and q must be from " << -MAX_START << " to " << MAX_START << "\n";
         return 0;
     }
     cout << G(n, p, q);
     cout << " (calls: " << calls << ")\n";
+    return 0;
 }

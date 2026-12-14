@@ -1,4 +1,4 @@
-#include "input.h"
+#include <iostream>
 using namespace std;
 
 long long calls = 0;
@@ -13,9 +13,10 @@ long long slowPower(long long a, long long n, long long m) {
 int main() {
     long long n;
     cout << "3^n mod 1000, enter n: ";
-    if (!readInteger(n) || n < 0) {
+    if (!(cin >> n) || cin.peek() > ' ' || n < 0) {
         cout << "Error: n must be a whole number, 0 or more\n";
         return 0;
     }
     cout << slowPower(3, n, 1000) << " (calls: " << calls << ")\n";
+    return 0;
 }

@@ -1,4 +1,4 @@
-#include "input.h"
+#include <iostream>
 using namespace std;
 
 const long long MAX_SLOW_N = 10000;
@@ -25,7 +25,7 @@ long long fastPower(long long a, long long n, long long m) {
 int main() {
     long long a, n, m;
     cout << "Enter a, n and m: ";
-    if (!readInteger(a) || !readInteger(n) || !readInteger(m)) {
+    if (!(cin >> a >> n >> m) || cin.peek() > ' ') {
         cout << "Error: enter three whole numbers\n";
         return 0;
     }
@@ -37,15 +37,16 @@ int main() {
         cout << "Error: m must be from 1 to " << MAX_MODULUS << "\n";
         return 0;
     }
-    a = (a % m + m) % m;
+    a = a % m;
+    if (a < 0) a = a + m;
 
     if (n <= MAX_SLOW_N) {
         cout << "slow: " << slowPower(a, n, m);
         cout << " (calls: " << slowCalls << ")\n";
     } else {
-        cout << "slow: skipped, n > " << MAX_SLOW_N
-             << " may overflow the stack\n";
+        cout << "slow: skipped, n > " << MAX_SLOW_N << " may overflow the stack\n";
     }
     cout << "fast: " << fastPower(a, n, m);
     cout << " (calls: " << fastCalls << ")\n";
+    return 0;
 }

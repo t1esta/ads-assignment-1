@@ -1,18 +1,20 @@
-#include "input.h"
+#include <iostream>
 using namespace std;
 
 long long calls = 0;
 
-int digitSum(unsigned long long n, unsigned long long base) {
+long long digitSum(long long n, long long base) {
     calls++;
     if (n == 0) return 0;
-    return n % base + digitSum(n / base, base);
+    long long digit = n % base;
+    if (digit < 0) digit = -digit;
+    return digit + digitSum(n / base, base);
 }
 
 int main() {
     long long n, base;
     cout << "Enter n and base: ";
-    if (!readInteger(n) || !readInteger(base)) {
+    if (!(cin >> n >> base) || cin.peek() > ' ') {
         cout << "Error: enter two whole numbers\n";
         return 0;
     }
@@ -20,9 +22,7 @@ int main() {
         cout << "Error: base must be at least 2\n";
         return 0;
     }
-    unsigned long long absolute = n;
-    if (n < 0) absolute = 0 - absolute;
-
-    cout << digitSum(absolute, base) << "\n";
+    cout << digitSum(n, base) << "\n";
     cout << "calls: " << calls << "\n";
+    return 0;
 }

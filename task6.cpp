@@ -1,7 +1,7 @@
-#include "input.h"
+#include <iostream>
 using namespace std;
 
-const long long MAX_DISKS = 20;
+const int MAX_DISKS = 20;
 
 long long calls = 0;
 long long moves = 0;
@@ -18,13 +18,14 @@ void hanoi(int n, char from, char to, char spare) {
 }
 
 int main() {
-    long long n;
+    int n;
     cout << "Enter the number of disks: ";
-    if (!readInteger(n) || n < 0 || n > MAX_DISKS) {
+    if (!(cin >> n) || cin.peek() > ' ' || n < 0 || n > MAX_DISKS) {
         cout << "Error: enter a whole number from 0 to " << MAX_DISKS << "\n";
         return 0;
     }
     hanoi(n, 'A', 'C', 'B');
     cout << moves << "\n";
     cout << "calls: " << calls << ", moves of disk 3: " << disk3Moves << "\n";
+    return 0;
 }

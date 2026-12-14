@@ -1,5 +1,4 @@
-#include "input.h"
-#include <algorithm>
+#include <iostream>
 #include <vector>
 using namespace std;
 
@@ -9,14 +8,16 @@ long long arrayMax(const vector<long long>& numbers, int left, int right) {
     calls++;
     if (left == right) return numbers[left];
     int middle = left + (right - left) / 2;
-    return max(arrayMax(numbers, left, middle),
-               arrayMax(numbers, middle + 1, right));
+    long long leftMax = arrayMax(numbers, left, middle);
+    long long rightMax = arrayMax(numbers, middle + 1, right);
+    if (leftMax > rightMax) return leftMax;
+    return rightMax;
 }
 
 int main() {
-    long long size;
+    int size;
     cout << "Enter the array size: ";
-    if (!readInteger(size)) {
+    if (!(cin >> size) || cin.peek() > ' ') {
         cout << "Error: the size must be a whole number\n";
         return 0;
     }
@@ -26,14 +27,15 @@ int main() {
     }
     cout << "Enter the elements: ";
     vector<long long> numbers;
-    for (long long i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         long long element;
-        if (!readInteger(element)) {
+        if (!(cin >> element) || cin.peek() > ' ') {
             cout << "Error: expected " << size << " whole numbers\n";
             return 0;
         }
         numbers.push_back(element);
     }
-    cout << arrayMax(numbers, 0, numbers.size() - 1) << "\n";
+    cout << arrayMax(numbers, 0, size - 1) << "\n";
     cout << "calls: " << calls << "\n";
+    return 0;
 }
