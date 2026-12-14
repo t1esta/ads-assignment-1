@@ -1,5 +1,3 @@
-// Task 3 experiment: the slow power without the safety limit.
-// With n = 1000000 this program is EXPECTED to crash: the stack overflows.
 #include "input.h"
 using namespace std;
 

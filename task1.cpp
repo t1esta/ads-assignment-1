@@ -1,4 +1,3 @@
-// Task 1: sum of the digits of n written in base b.
 #include "input.h"
 using namespace std;
 
@@ -21,8 +20,6 @@ int main() {
         cout << "Error: base must be at least 2\n";
         return 0;
     }
-    // The minus sign is not a digit, so a negative n is replaced by |n|.
-    // Unsigned arithmetic also works for the smallest long long.
     unsigned long long absolute = n;
     if (n < 0) absolute = 0 - absolute;
 

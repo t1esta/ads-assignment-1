@@ -1,4 +1,3 @@
-// Task 2: maximum of an array.
 #include "input.h"
 #include <algorithm>
 #include <vector>
@@ -6,8 +5,6 @@ using namespace std;
 
 long long calls = 0;
 
-// Maximum of numbers[left..right]. Splitting in half keeps the recursion depth
-// near log2(n), so a big array does not overflow the stack.
 long long arrayMax(const vector<long long>& numbers, int left, int right) {
     calls++;
     if (left == right) return numbers[left];

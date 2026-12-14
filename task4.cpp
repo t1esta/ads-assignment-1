@@ -1,9 +1,8 @@
-// Task 4: G(0) = p, G(1) = q, G(n) = G(n-1) + G(n-2), without storing results.
 #include "input.h"
 using namespace std;
 
-const long long MAX_N = 40;               // G(40) already needs 331 million calls
-const long long MAX_START = 1000000000;   // keeps G(40) inside long long
+const long long MAX_N = 40;
+const long long MAX_START = 1000000000;
 
 long long calls = 0;
 

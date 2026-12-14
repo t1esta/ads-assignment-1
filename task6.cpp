@@ -1,8 +1,7 @@
-// Task 6: Tower of Hanoi.
 #include "input.h"
 using namespace std;
 
-const long long MAX_DISKS = 20; // 20 disks already print 1 048 575 moves
+const long long MAX_DISKS = 20;
 
 long long calls = 0;
 long long moves = 0;
